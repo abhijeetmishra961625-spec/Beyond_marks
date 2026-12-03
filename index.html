@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Beyond Marks — Student Assessment &amp; Learning Management Platform</title>
+    <meta
+      name="description"
+      content="Frontend-only Student Assessment, Learning Management, PDF Report Card, and WebGL/WebXR AR/VR Platform powered by browser Local Storage."
+    />
+    <meta property="og:title" content="Beyond Marks — Student Assessment &amp; Learning Management Platform" />
+    <meta
+      property="og:description"
+      content="Teacher and Student portals for curriculum management, MCQ assessments, automatic grading, PDF report cards, and AR/VR spatial learning."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header class="bm-topbar">
+      <div class="bm-container">
+        <div class="bm-topbar-inner">
+          <a href="/index.html" class="bm-brand">Beyond Marks</a>
+          <nav class="bm-nav-links" aria-label="Primary navigation">
+            <a href="#role-portals" class="bm-nav-link active">Role Portals</a>
+            <a href="#platform-flow" class="bm-nav-link">LMS Workflow</a>
+            <a href="#spatial-preview" class="bm-nav-link">AR &amp; VR Lab</a>
+            <a href="/teacher.html" class="bm-nav-link">Teacher Portal</a>
+          </nav>
+          <a href="/student.html" class="bm-btn bm-btn-primary">Student Portal</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="bm-hero-section">
+        <div class="bm-container">
+          <div class="bm-grid-split">
+            <div style="display: flex; flex-direction: column; justify-content: center;">
+              <div class="bm-meta-line" style="margin-bottom: 0.75rem;">
+                <span>Student Assessment &amp; LMS</span>
+                <span class="bm-meta-sep" aria-hidden="true">·</span>
+                <span>Browser Local Storage</span>
+                <span class="bm-meta-sep" aria-hidden="true">·</span>
+                <span>WebGL &amp; WebXR</span>
+              </div>
+              <h1 class="bm-hero-title">Beyond Marks</h1>
+              <p class="bm-hero-lead">
+                A unified academic assessment and interactive learning workspace. Teachers organize subjects, topics, timed MCQ tests, and AR/VR lessons while students attempt assessments, explore 3D models, and download PDF report cards directly in the browser.
+              </p>
+            </div>
+            <div>
+              <div class="bm-hero-media">
+                <img
+                  src="/src/assets/images/hero_beyond_marks_1796242455565.jpg"
+                  alt="Precision geometric solids, optical prism, and drafting grid representing Beyond Marks"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div id="role-portals" class="bm-role-grid">
+            <a href="/teacher.html" class="bm-role-card" id="enterTeacherPortalCard">
+              <div class="bm-stack" style="gap: 0.85rem;">
+                <div class="bm-row-between">
+                  <div class="bm-role-icon-box" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                      <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"></path>
+                    </svg>
+                  </div>
+                  <span class="bm-meta-line"><span>Curriculum &amp; Authoring</span></span>
+                </div>
+                <div>
+                  <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 0.35rem;">Teacher Portal</h2>
+                  <p class="bm-muted" style="font-size: 0.94rem;">
+                    Enroll and manage student profiles with unique IDs, create subjects, topics, and learning materials, assign 7-domain cognitive tests individually, and review skill-wise reports.
+                  </p>
+                </div>
+                <ul class="bm-role-list">
+                  <li>Student roster CRUD with automatic unique Student ID generation</li>
+                  <li>Subjects, Topics, Subtopics, Learning Materials &amp; Cognitive MCQs</li>
+                  <li>Individual test assignment &amp; skill-wise performance reports</li>
+                </ul>
+              </div>
+              <div class="bm-row-between" style="padding-top: 0.75rem; border-top: 1px solid var(--bm-border);">
+                <span class="bm-status-info">Open Workspace</span>
+                <span class="bm-btn bm-btn-primary bm-btn-sm">Enter Teacher Portal</span>
+              </div>
+            </a>
+
+            <a href="/student.html" class="bm-role-card" id="enterStudentPortalCard">
+              <div class="bm-stack" style="gap: 0.85rem;">
+                <div class="bm-row-between">
+                  <div class="bm-role-icon-box" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                  </div>
+                  <span class="bm-meta-line"><span>Assessments &amp; Reports</span></span>
+                </div>
+                <div>
+                  <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 0.35rem;">Student Portal</h2>
+                  <p class="bm-muted" style="font-size: 0.94rem;">
+                    Select your profile without a password, study teacher-published learning materials, complete assigned cognitive tests, explore AR/VR labs, and download PDF report cards.
+                  </p>
+                </div>
+                <ul class="bm-role-list">
+                  <li>One-click profile selection across enrolled student rosters</li>
+                  <li>Timed cognitive assessments with automatic skill-wise evaluation</li>
+                  <li>Interactive 3D/AR/VR labs &amp; downloadable PDF report cards</li>
+                </ul>
+              </div>
+              <div class="bm-row-between" style="padding-top: 0.75rem; border-top: 1px solid var(--bm-border);">
+                <span class="bm-status-good">No Login Required</span>
+                <span class="bm-btn bm-btn-primary bm-btn-sm">Enter Student Portal</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="bm-metric-strip">
+            <div class="bm-grid-4">
+              <div>
+                <div class="bm-metric-value" id="homeStatSubjects">0 Students</div>
+                <div class="bm-metric-label">Managed with unique IDs in Local Storage</div>
+              </div>
+              <div>
+                <div class="bm-metric-value" id="homeStatTests">2 Published</div>
+                <div class="bm-metric-label">Cognitive assessments ready for assignment</div>
+              </div>
+              <div>
+                <div class="bm-metric-value" id="homeStatArVr">7 Skills · 3 Labs</div>
+                <div class="bm-metric-label">Cognitive domains &amp; WebGL/WebXR modules</div>
+              </div>
+              <div>
+                <div class="bm-metric-value" id="homeStatReports">0 Saved</div>
+                <div class="bm-metric-label">Skill-wise report cards ready to print/PDF</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="platform-flow" class="bm-section">
+        <div class="bm-container">
+          <div style="margin-bottom: 1.75rem;">
+            <h2 style="font-size: 1.65rem; font-weight: 700; margin-bottom: 0.4rem;">End-to-end classroom &amp; assessment workflow</h2>
+            <p class="bm-muted">Every action persists instantaneously in browser Local Storage so Teacher changes reflect immediately in the Student Portal.</p>
+          </div>
+          <div class="bm-grid-3">
+            <div class="bm-card">
+              <div class="bm-meta-line" style="margin-bottom: 0.5rem;"><span>01. Curriculum Authoring</span></div>
+              <h3 style="font-size: 1.08rem; font-weight: 700; margin-bottom: 0.45rem;">Subjects, Topics &amp; Question Banks</h3>
+              <p class="bm-muted" style="font-size: 0.9rem;">
+                Create subjects, attach structured topics and subtopics, and build multi-option MCQ assessments with per-question marks, durations, and answer keys.
+              </p>
+            </div>
+            <div class="bm-card">
+              <div class="bm-meta-line" style="margin-bottom: 0.5rem;"><span>02. Automatic Evaluation</span></div>
+              <h3 style="font-size: 1.08rem; font-weight: 700; margin-bottom: 0.45rem;">Timed Testing &amp; Duplicate Guards</h3>
+              <p class="bm-muted" style="font-size: 0.9rem;">
+                Published tests open in a distraction-free timed runner with countdown auto-submit, question jump palette, automatic scoring, and teacher evaluation overrides.
+              </p>
+            </div>
+            <div class="bm-card">
+              <div class="bm-meta-line" style="margin-bottom: 0.5rem;"><span>03. Report Cards &amp; Spatial Lab</span></div>
+              <h3 style="font-size: 1.08rem; font-weight: 700; margin-bottom: 0.45rem;">PDF Export &amp; WebXR Learning</h3>
+              <p class="bm-muted" style="font-size: 0.9rem;">
+                Generate printable and downloadable PDF report cards in pure JavaScript while reinforcing concepts inside interactive 3D, Camera AR, and WebXR VR environments.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="spatial-preview" class="bm-section-alt">
+        <div class="bm-container">
+          <div class="bm-grid-split" style="align-items: center;">
+            <div class="bm-stack" style="gap: 1rem;">
+              <div>
+                <div class="bm-meta-line" style="margin-bottom: 0.4rem;">
+                  <span>Native WebGL &amp; WebXR Engine</span>
+                </div>
+                <h2 style="font-size: 1.55rem; font-weight: 700; margin-bottom: 0.5rem;">Interactive 3D, AR &amp; VR Learning Preview</h2>
+                <p class="bm-muted" style="font-size: 0.93rem;">
+                  Zero external 3D frameworks required. Switch between educational models below, drag inside the viewport to orbit, scroll to zoom, or enter the Student Portal for full WebXR / Camera AR modes and quizzes.
+                </p>
+              </div>
+              <div class="bm-segmented" role="group" aria-label="Select 3D educational model">
+                <button type="button" class="bm-segmented-btn active" data-home-preset="polyhedron_euler">Platonic Solids</button>
+                <button type="button" class="bm-segmented-btn" data-home-preset="molecule_tetrahedral">Molecule CH4</button>
+                <button type="button" class="bm-segmented-btn" data-home-preset="vr_classroom_lab">VR Classroom</button>
+              </div>
+              <div class="bm-row-actions">
+                <a href="/student.html?tab=arvr" class="bm-btn bm-btn-primary">Open Student AR/VR Lab</a>
+                <a href="/teacher.html?tab=arvr" class="bm-btn bm-btn-secondary">Manage AR/VR Content</a>
+              </div>
+            </div>
+
+            <div>
+              <div class="bm-3d-stage">
+                <div id="home3dCanvasHost" class="bm-3d-canvas-host"></div>
+                <div class="bm-3d-top-hud">
+                  <div class="bm-3d-hud-chip bm-mono">Native WebGL 3D Viewport</div>
+                  <div class="bm-3d-hud-chip">Drag to Orbit · Scroll to Zoom</div>
+                </div>
+                <div id="home3dDock" class="bm-3d-dock-wrap">
+                  <button type="button" id="home3dDockToggle" class="bm-3d-dock-toggle">Hide 3D Controls</button>
+                  <div class="bm-3d-dock-body">
+                    <label style="display: flex; align-items: center; gap: 0.75rem; font-size: 0.82rem; flex: 1; min-width: 180px;">
+                      <span>Exploded View</span>
+                      <input type="range" id="homeExplodeRange" min="0" max="1.2" step="0.05" value="0" style="flex: 1;" />
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 0.45rem; font-size: 0.82rem; cursor: pointer;">
+                      <input type="checkbox" id="homeWireframeCheck" />
+                      <span>Wireframe Mode</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+
+
+    <script type="module" src="/ts/home.ts"></script>
+  </body>
+</html>

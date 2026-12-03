@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assessment Runner — Beyond Marks</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header class="bm-topbar">
+      <div class="bm-container">
+        <div class="bm-topbar-inner">
+          <a href="/index.html" class="bm-brand">Beyond Marks</a>
+          <div class="bm-meta-line">
+            <span id="runnerHeaderTitle">Timed Assessment</span>
+            <span class="bm-meta-sep" aria-hidden="true">·</span>
+            <span id="runnerStudentTag" class="bm-mono"></span>
+          </div>
+          <a href="/student.html?tab=curriculum" class="bm-btn bm-btn-secondary bm-btn-sm">Back to Student Portal</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="bm-container" style="padding: 2rem 0 3rem;">
+      <div id="assessmentRunnerHost"></div>
+    </main>
+
+    <script type="module" src="/ts/testRunner.ts"></script>
+  </body>
+</html>

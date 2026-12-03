@@ -1,0 +1,6 @@
+{
+  "name": "Beyond Marks",
+  "description": "Frontend-only Student Assessment, Learning Management, PDF Report Card, and WebGL/WebXR AR/VR Platform powered by browser Local Storage.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": []
+}

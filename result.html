@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Performance Report — Beyond Marks</title>
+    <meta name="description" content="Detailed cognitive and skill performance report with Chart.js visual analytics and rubric evaluation." />
+    <meta property="og:title" content="Performance Report — Beyond Marks" />
+    <meta property="og:description" content="Review domain proficiency, speed-accuracy balance, and written rubric scores." />
+    <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body data-page="result">
+    <div class="bm-app-shell">
+      <aside class="bm-sidebar" aria-label="Student sidebar navigation">
+        <a href="/index.html" class="bm-brand px-2 mb-4">Beyond Marks</a>
+        <nav class="d-grid gap-1 mb-auto">
+          <a href="/dashboard.html" class="bm-sidebar-link"><i class="bi bi-grid"></i> Overview</a>
+          <a href="/assessment.html" class="bm-sidebar-link"><i class="bi bi-pencil-square"></i> New Assessment</a>
+          <a href="/assessment.html?module=spatial_vr" class="bm-sidebar-link"><i class="bi bi-box"></i> 3D Spatial Lab</a>
+          <a href="/history.html" class="bm-sidebar-link"><i class="bi bi-clock-history"></i> History</a>
+          <a href="/result.html" class="bm-sidebar-link active"><i class="bi bi-bar-chart-line"></i> Performance Report</a>
+          <a href="/admin.html" class="bm-sidebar-link"><i class="bi bi-people"></i> Admin Demo</a>
+        </nav>
+        <div class="border-top pt-3 mt-3">
+          <div class="d-flex align-items-center gap-2 mb-3 px-1">
+            <img data-student-avatar src="/src/assets/images/avatar_student_default_1796242455984.jpg" alt="Student avatar" class="bm-avatar" />
+            <div class="min-w-0">
+              <div class="fw-semibold small text-truncate" data-student-name>Student</div>
+              <div class="bm-mono text-secondary" style="font-size: 0.75rem;" data-student-id>BM-2026</div>
+            </div>
+          </div>
+          <button type="button" data-bm-logout class="btn btn-sm btn-bm-secondary w-100">Logout</button>
+        </div>
+      </aside>
+
+      <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
+        <div class="offcanvas-header border-bottom">
+          <span class="bm-brand" id="mobileSidebarLabel">Beyond Marks</span>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+          <nav class="d-grid gap-1 mb-auto">
+            <a href="/dashboard.html" class="bm-sidebar-link"><i class="bi bi-grid"></i> Overview</a>
+            <a href="/assessment.html" class="bm-sidebar-link"><i class="bi bi-pencil-square"></i> New Assessment</a>
+            <a href="/assessment.html?module=spatial_vr" class="bm-sidebar-link"><i class="bi bi-box"></i> 3D Spatial Lab</a>
+            <a href="/history.html" class="bm-sidebar-link"><i class="bi bi-clock-history"></i> History</a>
+            <a href="/result.html" class="bm-sidebar-link active"><i class="bi bi-bar-chart-line"></i> Performance Report</a>
+            <a href="/admin.html" class="bm-sidebar-link"><i class="bi bi-people"></i> Admin Demo</a>
+          </nav>
+          <button type="button" data-bm-logout class="btn btn-bm-secondary w-100 mt-3">Logout</button>
+        </div>
+      </div>
+
+      <div class="bm-main-workspace">
+        <header class="bm-workspace-topbar">
+          <div class="d-flex align-items-center gap-3">
+            <button
+              type="button"
+              class="btn btn-sm btn-bm-secondary d-lg-none"
+              data-bs-toggle="offcanvas"
+              data-bs-target="#mobileSidebar"
+              aria-label="Open navigation menu"
+            >
+              <i class="bi bi-list"></i>
+            </button>
+            <div class="small text-secondary">Student Workspace / <strong class="text-dark">Performance Report</strong></div>
+          </div>
+          <div class="d-flex gap-2">
+            <a href="/history.html" class="btn btn-sm btn-bm-secondary">All History</a>
+            <a href="/assessment.html?module=all" class="btn btn-sm btn-bm-primary">Retake Diagnostic</a>
+          </div>
+        </header>
+
+        <main class="bm-workspace-content">
+          <div id="resultEmptyState" class="bm-card text-center py-5 d-none">
+            <h1 class="h4 fw-bold mb-2">No Assessment Reports Yet</h1>
+            <p class="text-secondary mb-3">Complete a diagnostic module to generate your performance analysis and charts.</p>
+            <a href="/assessment.html?module=all" class="btn btn-bm-primary">Start Diagnostic Assessment</a>
+          </div>
+
+          <div id="resultMainContent">
+            <div class="bm-card mb-4">
+              <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+                <div>
+                  <h1 class="h3 fw-bold mb-1" id="resModuleHeading">Performance Report</h1>
+                  <div class="bm-meta-line" id="resMetaLine"></div>
+                </div>
+                <div class="small text-secondary text-md-end" style="max-width: 36ch;">
+                  Diagnostic assessment performance reflects task-specific reasoning and rubric mastery, not a clinical IQ score.
+                </div>
+              </div>
+            </div>
+
+            <!-- Primary KPI Summary -->
+            <div class="row g-3 mb-4">
+              <div class="col-6 col-xl-3">
+                <div class="bm-card-compact h-100">
+                  <div class="small text-secondary mb-1">Overall Score</div>
+                  <div class="fs-2 fw-bold bm-mono" id="resOverallScore">0%</div>
+                  <div class="small text-secondary bm-mono" id="resMarksRatio">0 / 0 marks</div>
+                </div>
+              </div>
+              <div class="col-6 col-xl-3">
+                <div class="bm-card-compact h-100">
+                  <div class="small text-secondary mb-1">Accuracy Percentage</div>
+                  <div class="fs-2 fw-bold bm-mono" id="resAccuracyPct">0%</div>
+                  <div class="small text-secondary">Includes partial &amp; rubric credit</div>
+                </div>
+              </div>
+              <div class="col-6 col-xl-3">
+                <div class="bm-card-compact h-100">
+                  <div class="small text-secondary mb-1">Avg Response Time</div>
+                  <div class="fs-2 fw-bold bm-mono" id="resAvgTime">0s</div>
+                  <div class="small text-secondary bm-mono" id="resTimeTotal">00:00 used</div>
+                </div>
+              </div>
+              <div class="col-6 col-xl-3">
+                <div class="bm-card-compact h-100">
+                  <div class="small text-secondary mb-1">Time-Accuracy Index</div>
+                  <div class="fs-2 fw-bold bm-mono" id="resTimeIndex">0/100</div>
+                  <div class="small fw-semibold text-primary" id="resPacingLabel">Balanced</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Domain Breakdown Cards -->
+            <div class="row g-3 mb-4" id="resDomainBreakdown"></div>
+
+            <!-- Time Management Analysis + Strengths & Improvements -->
+            <div class="row g-4 mb-4">
+              <div class="col-lg-4">
+                <div class="bm-card h-100">
+                  <h2 class="h6 fw-bold mb-2">Time Management Analysis</h2>
+                  <p class="small text-secondary mb-0" id="resPacingSummary"></p>
+                </div>
+              </div>
+              <div class="col-lg-4">
+                <div class="bm-card h-100">
+                  <h2 class="h6 fw-bold mb-2 bm-status-good">Verified Strengths</h2>
+                  <ul class="small ps-3 mb-0" id="resStrengthsList"></ul>
+                </div>
+              </div>
+              <div class="col-lg-4">
+                <div class="bm-card h-100">
+                  <h2 class="h6 fw-bold mb-2 bm-status-warn">Areas Requiring Improvement</h2>
+                  <ul class="small ps-3 mb-0" id="resImprovementsList"></ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chart.js Visual Analytics -->
+            <div class="row g-4 mb-4">
+              <div class="col-lg-6">
+                <div class="bm-card h-100">
+                  <h2 class="h6 fw-bold mb-1">Skill Analysis Radar</h2>
+                  <p class="small text-secondary mb-3">Proficiency distribution across the 5 evaluated domains.</p>
+                  <div class="bm-chart-box-tall">
+                    <canvas id="resRadarChart"></canvas>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="bm-card h-100">
+                  <h2 class="h6 fw-bold mb-1">Category-Wise Performance</h2>
+                  <p class="small text-secondary mb-3">Percentage earned per cognitive and skill category.</p>
+                  <div class="bm-chart-box-tall">
+                    <canvas id="resBarChart"></canvas>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="bm-card">
+                  <h2 class="h6 fw-bold mb-1">Accuracy vs. Response Time (Question-Level)</h2>
+                  <p class="small text-secondary mb-3">Compares seconds spent per question against accuracy earned.</p>
+                  <div class="bm-chart-box">
+                    <canvas id="resTimeAccChart"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Difficulty-Wise Performance Table -->
+            <div class="bm-card mb-4">
+              <h2 class="h5 fw-bold mb-3">Difficulty-Wise Performance</h2>
+              <div class="table-responsive">
+                <table class="bm-table">
+                  <thead>
+                    <tr>
+                      <th>Difficulty Tier</th>
+                      <th>Questions</th>
+                      <th>Marks Earned</th>
+                      <th>Accuracy %</th>
+                      <th>Avg Response Time</th>
+                    </tr>
+                  </thead>
+                  <tbody id="resDifficultyBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Question-by-Question Review & Rubric Breakdown -->
+            <div class="bm-card">
+              <h2 class="h5 fw-bold mb-3">Question Review &amp; Rubric Breakdown</h2>
+              <div id="resQuestionReviewList"></div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="/js/script.js"></script>
+    <script type="module" src="/js/analytics.js"></script>
+  </body>
+</html>

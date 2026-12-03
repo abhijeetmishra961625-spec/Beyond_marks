@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Portal — Beyond Marks</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div class="bm-app-shell">
+      <aside class="bm-sidebar" aria-label="Student Portal Navigation">
+        <div class="bm-sidebar-header">
+          <a href="/index.html" class="bm-brand" style="display: block; margin-bottom: 0.25rem;">Beyond Marks</a>
+          <div class="bm-meta-line"><span>Student Portal</span></div>
+        </div>
+        <nav class="bm-sidebar-nav" id="studentSidebarNav"></nav>
+        <div class="bm-sidebar-footer">
+          <a href="/teacher.html" class="bm-sidebar-btn">Switch to Teacher Portal</a>
+          <a href="/index.html" class="bm-sidebar-btn">Home Role Selection</a>
+        </div>
+      </aside>
+
+      <div class="bm-main-workspace">
+        <header class="bm-workspace-topbar">
+          <div>
+            <div class="bm-meta-line">
+              <span>Beyond Marks</span>
+              <span class="bm-meta-sep" aria-hidden="true">/</span>
+              <span>Student Portal</span>
+              <span class="bm-meta-sep" aria-hidden="true">/</span>
+              <span id="studentBreadcrumb">Dashboard</span>
+            </div>
+          </div>
+          <div class="bm-row-actions">
+            <span class="bm-subtle" id="topbarStudentName" style="font-size: 0.86rem; font-weight: 600;"></span>
+            <button type="button" id="topbarSwitchStudentBtn" class="bm-btn bm-btn-secondary bm-btn-sm hidden">Switch Student</button>
+            <a href="/teacher.html" class="bm-btn bm-btn-secondary bm-btn-sm">Teacher View</a>
+          </div>
+        </header>
+
+        <nav class="bm-mobile-tabs" id="studentMobileTabs" aria-label="Student sections"></nav>
+
+        <main class="bm-workspace-content" id="studentMainContent"></main>
+      </div>
+    </div>
+
+    <div id="studentModalHost"></div>
+    <script type="module" src="/ts/student.ts"></script>
+  </body>
+</html>

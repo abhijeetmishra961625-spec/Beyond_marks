@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teacher Portal — Beyond Marks</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div class="bm-app-shell" id="teacherAppShell" style="display: none;">
+      <aside class="bm-sidebar" aria-label="Teacher Portal Navigation">
+        <div class="bm-sidebar-header">
+          <a href="/index.html" class="bm-brand" style="display: block; margin-bottom: 0.25rem;">Beyond Marks</a>
+          <div class="bm-meta-line"><span>Teacher Portal</span></div>
+        </div>
+        <nav class="bm-sidebar-nav" id="teacherSidebarNav"></nav>
+        <div class="bm-sidebar-footer">
+          <button type="button" id="teacherSidebarChangeKeyBtn" class="bm-sidebar-btn">
+            Change Access Key
+          </button>
+          <button type="button" id="teacherSidebarLockBtn" class="bm-sidebar-btn" style="color: var(--bm-accent-danger, #DC2626);">
+            Lock Teacher Portal
+          </button>
+          <a href="/student.html" class="bm-sidebar-btn">Switch to Student Portal</a>
+          <a href="/index.html" class="bm-sidebar-btn">Home Role Selection</a>
+        </div>
+      </aside>
+
+      <div class="bm-main-workspace">
+        <header class="bm-workspace-topbar">
+          <div>
+            <div class="bm-meta-line">
+              <span>Beyond Marks</span>
+              <span class="bm-meta-sep" aria-hidden="true">/</span>
+              <span>Teacher Portal</span>
+              <span class="bm-meta-sep" aria-hidden="true">/</span>
+              <span id="teacherBreadcrumb">Overview</span>
+            </div>
+          </div>
+          <div class="bm-row-actions">
+            <button type="button" id="teacherChangeKeyBtn" class="bm-btn bm-btn-secondary bm-btn-sm" title="Change your Teacher Access Key">Change Key</button>
+            <button type="button" id="teacherLockPortalBtn" class="bm-btn bm-btn-secondary bm-btn-sm" title="Lock the Teacher Portal session">Lock Portal</button>
+            <a href="/student.html" class="bm-btn bm-btn-secondary bm-btn-sm">Student View</a>
+            <button type="button" id="teacherResetDemoBtn" class="bm-btn bm-btn-secondary bm-btn-sm">Reset Curriculum</button>
+          </div>
+        </header>
+
+        <nav class="bm-mobile-tabs" id="teacherMobileTabs" aria-label="Teacher sections"></nav>
+
+        <main class="bm-workspace-content" id="teacherMainContent"></main>
+      </div>
+    </div>
+
+    <div id="teacherGateHost"></div>
+    <div id="teacherModalHost"></div>
+    <script type="module" src="/ts/teacher.ts"></script>
+  </body>
+</html>

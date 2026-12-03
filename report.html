@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Report Card — Beyond Marks</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header class="bm-topbar bm-no-print">
+      <div class="bm-container">
+        <div class="bm-topbar-inner">
+          <a href="/index.html" class="bm-brand">Beyond Marks</a>
+          <nav class="bm-nav-links" aria-label="Report Card Navigation">
+            <a href="/student.html" class="bm-nav-link">Student Portal</a>
+            <a href="/student.html?tab=history" class="bm-nav-link">Assessment History</a>
+            <a href="/teacher.html?tab=submissions" class="bm-nav-link">Teacher Evaluations</a>
+          </nav>
+          <div class="bm-row-actions">
+            <button type="button" id="reportPrintBtn" class="bm-btn bm-btn-secondary bm-btn-sm">Print Report</button>
+            <button type="button" id="reportDownloadPdfBtn" class="bm-btn bm-btn-primary bm-btn-sm">Download PDF</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="bm-container" style="padding: 2rem 0 3.5rem;">
+      <div id="reportCardHost"></div>
+    </main>
+
+    <script type="module" src="/ts/reportPage.ts"></script>
+  </body>
+</html>
